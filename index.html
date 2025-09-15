@@ -12,11 +12,13 @@
       <h1>Kalkulator BMI</h1>
 
       <form class="calculator">
+        <!-- Tinggi Badan -->
         <div>
           <label for="tinggi">Tinggi Badan</label>
           <input
             type="number"
             id="tinggi"
+            name="tinggi"
             min="0"
             step="any"
             value="0"
@@ -25,11 +27,13 @@
           />
         </div>
 
+        <!-- Berat Badan -->
         <div>
           <label for="berat">Berat Badan</label>
           <input
             type="number"
             id="berat"
+            name="berat"
             min="0"
             step="any"
             value="0"
@@ -38,9 +42,10 @@
           />
         </div>
 
+        <!-- Gender -->
         <div>
           <label for="gender">Jenis Kelamin</label>
-          <select id="gender">
+          <select id="gender" name="gender">
             <option value="">-- Pilih Jenis Kelamin Anda --</option>
             <option value="pria">Pria</option>
             <option value="wanita">Wanita</option>

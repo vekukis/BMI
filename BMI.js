@@ -32,7 +32,7 @@ function hitungBMI(e) {
 
   const tinggiMeter = tinggi / 100;
   const bmi = berat / Math.pow(tinggiMeter, 2);
-  const kategori = tentukanKategori(bmi);
+  const kategori = tentukanKategori(bmi, gender);
   const saran = berikanSaran(kategori);
 
   teksBMI.textContent = bmi.toFixed(2);
@@ -41,15 +41,29 @@ function hitungBMI(e) {
   teksSaran.textContent = saran;
 }
 
-function tentukanKategori(bmi) {
-  if (bmi < 18.5) {
-    return "kurus";
-  } else if (bmi < 25) {
-    return "normal";
-  } else if (bmi < 30) {
-    return "kelebihan";
+function tentukanKategori(bmi, gender) {
+  if (gender === 'wanita') {
+    // Untuk wanita
+    if (bmi < 18.0) {
+      return "kurus";
+    } else if (bmi < 24.5) {
+      return "normal";
+    } else if (bmi < 30) {
+      return "kelebihan";
+    } else {
+      return "obesitas";
+    }
   } else {
-    return "obesitas";
+    // Untuk pria
+    if (bmi < 18.5) {
+      return "kurus";
+    } else if (bmi < 25) {
+      return "normal";
+    } else if (bmi < 30) {
+      return "kelebihan";
+    } else {
+      return "obesitas";
+    }
   }
 }
 
